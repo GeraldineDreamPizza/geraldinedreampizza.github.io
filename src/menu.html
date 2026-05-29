@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- This isn't loading for some reason, test styles are being inlined
+         instead. -->
+    <link rel="stylesheet" href="/test/test.css">
+    <style class="testing-element">
+      .testing-redbox-100 {
+          background-color: red;
+          border: 1px solid black;
+          width: 100px;
+          height: 100px;
+      }
+      .testing-menu {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 2.5%;
+      }
+      .testing-menu * {
+        flex-basis: 20%;
+      }
+    </style>
+    <%includecss css/main.css css/menu.css%>
+  </head>
+  <body>
+    <%template templates/header.html%>
+    <div id="menu">
+      <!-- Populated by JS. -->
+    </div>
+    <div class="testing-menu testing-element">
+      <div class="testing-redbox-100 testing-element"></div>
+      <div class="testing-redbox-100 testing-element"></div>
+      <div class="testing-redbox-100 testing-element"></div>
+      <div class="testing-redbox-100 testing-element"></div>
+      <div class="testing-redbox-100 testing-element"></div>
+      <div class="testing-redbox-100 testing-element"></div>
+      <div class="testing-redbox-100 testing-element"></div>
+      <div class="testing-redbox-100 testing-element"></div>
+    </div>
+  </body>
+</html>
