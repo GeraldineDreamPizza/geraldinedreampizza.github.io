@@ -1,0 +1,62 @@
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 2.5%;
+}
+
+.menu-title {
+  width: 100%;
+  font-size: 2rem;
+}
+.pizza-outer {
+  flex-basis: 21%;
+  display: grid;
+  justify-content: center;
+}
+
+.pizza-inner {
+  display: flex;
+  flex-direction: column;
+  min-width: max(100px, 15vw);
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 3px solid black;
+  margin-bottom: 2rem;
+}
+.pizza-inner>p {
+  margin: 0.5rem;
+  padding: 0.5em;
+  border: 1px solid black;
+  height: 100%;
+  border-radius: 0.25rem;
+  font-family: sans-serif;
+  align-content: center;
+}
+.pizza-inner>img {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+
+.miniheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  color: white;
+  background-color: black;
+  flex-wrap: wrap;
+  margin-top: -6px;
+}
+.miniheader * {
+  margin: 3px;
+}
+h3 {
+  font-size: 1.5em;
+}
+
+@media only screen and (max-width: 600px) {
+  .pizza-outer {
+    flex-basis: 34%;
+  }
+}

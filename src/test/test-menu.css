@@ -1,0 +1,46 @@
+.menu-title {
+  width: 100%;
+  font-size: 2rem;
+}
+.pizza-outer {
+  flex-basis: 21%;
+  display: grid;
+  justify-content: center;
+}
+
+.pizza-inner {
+  display: flex;
+  flex-direction: column;
+  min-width: max(100px, 15vw);
+  /* min-height: max(100px, 15vw); */
+  border-radius: 1rem;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 3px solid black;
+  /* aspect-ratio: 1; */
+  margin-bottom: 2rem;
+}
+.pizza-inner>p {
+  margin: 0.5rem;
+  padding: 0.25rem;
+  border: 1px solid black;
+  height: 100%
+}
+
+.miniheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  color: white;
+  background-color: black;
+  flex-wrap: wrap;
+}
+.miniheader * {
+  margin: 0;
+}
+
+@media only screen and (max-width: 600px) {
+  .pizza-outer {
+    flex-basis: 34%;
+  }
+}

@@ -1,0 +1,78 @@
+{
+    "regular_pizza_price": 8.5,
+    "gourmet_pizza_price": 13.5,
+    "pizzas": [
+        {
+            "name": "Vegetarian Tomato",
+            "is_gourmet": false,
+            "description": "A lovely tomato-based pizza, perfect for vegetarians and non-vegetarians. Simple yet delicious.",
+            "image_url": "/img/pizza-tomato_vegetarian-original.jpg"
+        },
+        {
+            "name": "Cheesy Garlic",
+            "is_gourmet": false,
+            "description": "Pizza loaded with garlic cheese; a classic; an iconic pizza that just can't go wrong.",
+            "image_url": "/img/pizza-cheesy_garlic-original.jpg"
+        },
+        {
+            "name": "Pepperoni",
+            "is_gourmet": false,
+            "description": "Serving pizzas without pepperoni is like making bicycles without wheels... how could you say no to a pizza like this?",
+            "image_url": "/img/pizza-pepperoni-original.jpg"
+        },
+        {
+            "name": "Wood Fired",
+            "is_gourmet": false,
+            "description": "WOOD you like this pizza? Silly question! Of course you WOOD. Who WOODn't? A delightful mix of flavours, just say yes.",
+            "image_url": "/img/pizza-wood_fired-original.jpg"
+        },
+        {
+            "name": "",
+            "is_gourmet": false,
+            "description": "",
+            "image_url": ""
+        },
+        {
+            "name": "",
+            "is_gourmet": false,
+            "description": "",
+            "image_url": ""
+        },
+        {
+            "name": "",
+            "is_gourmet": false,
+            "description": "",
+            "image_url": ""
+        },
+        {
+            "name": "Geraldine Special",
+            "is_gourmet": true,
+            "description": "One of Geraldine Dream Pizza's most well-known pizzas, the Geraldine Special is sure to delight.",
+            "image_url": ""
+        },
+        {
+            "name": "Dream Pizza",
+            "is_gourmet": true,
+            "description": "Geraldine Dream Pizza's namesake is here to bring joy to your tastebuds. Experience the restaurant's foundation, right now, for a great price.",
+            "image_url": ""
+        },
+        {
+            "name": "",
+            "is_gourmet": true,
+            "description": "",
+            "image_url": ""
+        },
+        {
+            "name": "",
+            "is_gourmet": true,
+            "description": "",
+            "image_url": ""
+        },
+        {
+            "name": "",
+            "is_gourmet": true,
+            "description": "",
+            "image_url": ""
+        }
+    ]
+}

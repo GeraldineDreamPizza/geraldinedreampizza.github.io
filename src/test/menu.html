@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="test.css">
+    <link rel="stylesheet" type="text/css" href="test-menu.css">
+    <%includecss ../css/main.css ../css/menu.css%>
+  </head>
+  <body>
+    <%raw template/header.html%>
+    <pre><%run js_menu%></pre>
+    <section class="testing-menu testing-element" aria-labeledby="regular-pizza-menu-title">
+      <h2 id="regular-pizza-menu-title" class="menu-title"><b>Regular Pizzas</b></h2>
+      <!-- <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div>
+      <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div>
+      <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div>
+      <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div>
+      <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div>
+      <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div>
+      <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div>
+      <div class="testing-redbox-outer testing-element"><div class="testing-redbox-100"></div></div> -->
+      <%run html_menu%>
+      <%run html_menu%>
+      <%run html_menu%>
+      <%run html_menu%>
+    </section>
+    <section class="testing-menu testing-element" aria-labeledby="gourmet-pizza-menu-title">
+      <h2 id="gourmet-pizza-menu-title" class="menu-title"><b>Gourmet Pizzas</b></h2>
+      <%run html_menu_gourmet%>
+      <%run html_menu_gourmet%>
+      <%run html_menu_gourmet%>
+      <%run html_menu_gourmet%>
+    </section>
+  </body>
+</html>

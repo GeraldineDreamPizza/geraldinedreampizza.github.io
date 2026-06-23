@@ -1,0 +1,23 @@
+.testing-menu {
+  display: flex;
+  flex-wrap: wrap;
+  /* align-items: center; */
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 2.5%;
+}
+.testing-redbox-outer {
+  flex-basis: 21%;
+  display: grid;
+  justify-content: center;
+}
+.testing-redbox-100 {
+  background-color: red;
+  border: 1px solid black;
+  min-width: 100px;
+  width: 15vw;
+  max-width: 200px;
+  min-height: 100px;
+  height: 15vw;
+  max-height: 200px;
+}

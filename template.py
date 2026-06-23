@@ -1,45 +1,16 @@
 #!/usr/bin/python
 
 from pathlib import Path
+from custom_templates import script_text
+from escaping import *
 
 # Essentially, this is "PHP but I don't wanna download PHP" plus any extras I
 # think I need.
-INPUT_DIRECTORY = "src/"
+# In hindsight, I could definitely do better, but I think it's fine. Mainly, it
+# allows me to do things without installing anything extra (the cost of a python
+# installation don't count, as lots of developers likely already have it).
+SOURCE_DIRECTORY = "src/"
 OUTPUT_DIRECTORY = "out/"
-# Y'know, I wonder where I've seen something like these before...
-ESCAPE_STRING = "<%"
-UNESCAPE_STRING = "%>"
-# A backslash before the start/end symbol is ignored and the symbol should be
-# treated as regular text.
-
-# https://stackoverflow.com/a/7088472
-# Renaming from `escape` to `html_unescape` because of global namespace
-# pollution, and because I'm planning to (ideally) implement JavaScript and CSS
-# escaping and unescaping.
-from html import escape as html_escape
-try:
-    from html import unescape as html_unescape
-except ImportError:
-    # from html.parser import HTMLParser
-    # unescape = HTMLParser().unescape
-    import html.parser
-    html_unescape = html.parser.HTMLParser().unescape
-
-from json import dumps as js_escape, loads as js_unescape
-
-def css_escape(string):
-    return string.replace('"', '\\"').replace("'", "\\'")
-def css_unescape(string):
-    return string.replace('\\"', '"').replace("\\'", "'")
-
-def template_escape(string):
-    return string \
-            .replace(ESCAPE_STRING, "\\" + ESCAPE_STRING) \
-            .replace(UNESCAPE_STRING, "\\" + UNESCAPE_STRING)
-def template_unescape(string):
-    return string \
-            .replace("\\" + ESCAPE_STRING, ESCAPE_STRING) \
-            .replace("\\" + UNESCAPE_STRING, UNESCAPE_STRING)
 
 def relative_to_cwd(path):
     cwd = Path.cwd().resolve()
@@ -77,15 +48,6 @@ def source_text(filepath):
         # blank.
         print("Could not read file at {0}".format(relative_to_cwd(filepath)))
         print(e)
-    return ""
-
-# TODO
-def function_text(args):
-    if len(args) == 0: return 0
-    name = args.pop(0)
-    match name:
-        case "test":
-            return " ".join(args)
     return ""
 
 def parse_text(text, root):
@@ -145,6 +107,8 @@ def parse_text(text, root):
         listen = ""
         args = stripped
         match command:
+            case "root":
+                text_to_parse = "/" + OUTPUT_DIRECTORY.strip("/") + text_to_parse
             case "raw":
                 text_to_parse = source_text(root + " ".join(args)) + text_to_parse
             case "html_raw":
@@ -163,8 +127,16 @@ def parse_text(text, root):
             case "css_source":
                 text_to_parse = template_escape(css_escape(source_text(root + " ".join(args)))) + text_to_parse
 
-            case "function":
-                text_to_parse = function_text(args)
+            case "run":
+                print("Running function {0}...".format(args[0]))
+                text_to_parse = script_text(args) + text_to_parse
+
+            case "includecss":
+                files = args
+                css_string = ""
+                for file in files:
+                    css_string += '<link rel="stylesheet" type="text/css" href="{0}">'.format(file)
+                text_to_parse = css_string + text_to_parse
 
             # This is commented out because doing nothing is the default if the
             # command cannot be found. In the case of the command being
@@ -212,17 +184,17 @@ if __name__ == "__main__":
         print("Arguments three to infinity: files to parse")
         exit
 
-    source_directory = sys.argv[1]
-    output_directory = sys.argv[2]
-    if not source_directory.endswith("/"):
-        source_directory += "/"
-    if not output_directory.endswith("/"):
-        output_directory += "/"
+    SOURCE_DIRECTORY = sys.argv[1]
+    OUTPUT_DIRECTORY = sys.argv[2]
+    if not SOURCE_DIRECTORY.endswith("/"):
+        SOURCE_DIRECTORY += "/"
+    if not OUTPUT_DIRECTORY.endswith("/"):
+        OUTPUT_DIRECTORY += "/"
     files = sys.argv[3:]
     for file in files:
         try:
-            source_file = relative_to_cwd(source_directory) / Path(file)
-            output_file = relative_to_cwd(output_directory) / Path(file)
+            source_file = relative_to_cwd(SOURCE_DIRECTORY) / Path(file)
+            output_file = relative_to_cwd(OUTPUT_DIRECTORY) / Path(file)
             if not cwd_contains(source_file):
                 print("File {0} not within directory {1}".format(source_file, \
                         Path.cwd()))
@@ -234,7 +206,7 @@ if __name__ == "__main__":
 
             with open(output_file, "w") as file:
                 print("Writing to file at {0}".format(output_file))
-                file.write(parse_text(source_text(source_file), source_directory))
+                file.write(parse_text(source_text(source_file), SOURCE_DIRECTORY))
         except Exception as e:
             print(e)
 
